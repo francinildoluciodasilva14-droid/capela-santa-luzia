@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capela Santa Luzia - Jenipapo dos Lúcios | Paróquia São Bernardo</title>
+  <style>
+    :root {
+      --primary: #9e1b24;
+      --primary-dark: #751118;
+      --gold: #c99a2e;
+      --gold-light: #fdf7e7;
+      --bg: #f6f4f0;
+      --card: #ffffff;
+      --text: #222222;
+      --muted: #666666;
+      --border: #e2dcd5;
+      --success: #1f7a4c;
+      --danger: #b91c1c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      padding-bottom: 80px;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #fff;
+      padding: 20px 16px 16px;
+      text-align: center;
+      border-bottom: 4px solid var(--gold);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    header .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      letter-spacing: 0.4px;
+      margin-bottom: 6px;
+    }
+
+    header h1 {
+      font-size: 1.42rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    header p {
+      font-size: 0.86rem;
+      opacity: 0.92;
+    }
+
+    nav.tabs {
+      display: flex;
+      overflow-x: auto;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      scrollbar-width: none;
+    }
+
+    nav.tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    nav.tabs button {
+      flex: 1 0 auto;
+      padding: 13px 13px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    nav.tabs button.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      background: #fdf9f9;
+    }
+
+    main {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .section {
+      display: none;
+      animation: fadeIn 0.2s ease-in-out;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+
+    .card h2 {
+      font-size: 1.08rem;
+      color: var(--primary);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .card h3 {
+      font-size: 0.96rem;
+      margin-bottom: 6px;
+      color: #333;
+    }
+
+    .highlight-box {
+      background: var(--gold-light);
+      border-left: 4px solid var(--gold);
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+    }
+
+    .schedule-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+    }
+
+    .schedule-item:last-child {
+      border-bottom: none;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      background: #f1ece6;
+      color: #444;
+    }
+
+    .tag.red {
+      background: #fbe9eb;
+      color: var(--primary);
+    }
+
+    .tag.gold {
+      background: var(--gold-light);
+      color: #8a6412;
+    }
+
+    .tag.green {
+      background: #e6f5ed;
+      color: var(--success);
+    }
+
+    label {
+      display: block;
+      font-size: 0.83rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #333;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      margin-bottom: 11px;
+      background: #fff;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      transition: background 0.2s;
+    }
+
+    .btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn.secondary {
+      background: #eee9e2;
+      color: #333;
+    }
+
+    .btn.secondary:hover {
+      background: #e2dbd1;
+    }
+
+    .btn.gold {
+      background: var(--gold);
+      color: #fff;
+    }
+
+    .btn.gold:hover {
+      background: #b08422;
+    }
+
+    .btn.small {
+      width: auto;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+    }
+
+    .btn.success {
+      background: var(--success);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      margin-top: 8px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 8px 7px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: #f4f0ea;
+      font-weight: 700;
+      color: #333;
+    }
+
+    .summary-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 550px) {
+      .summary-cards {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stat-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat-box .label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .stat-box .val {
+      font-size: 1.22rem;
+      font-weight: 700;
+    }
+
+    .val.in { color: var(--success); }
+    .val.out { color: var(--danger); }
+    .val.bal { color: var(--primary); }
+
+    /* Carnê do Dízimo */
+    .months-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .month-pill {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 4px;
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: #faf8f5;
+      user-select: none;
+    }
+
+    .month-pill.paid {
+      background: var(--success);
+      color: #fff;
+      border-color: var(--success);
+    }
+
+    /* Modal de Cartão de Aniversário / Carnê */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-content {
+      background: #fff;
+      border-radius: 14px;
+      max-width: 500px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .birthday-card-preview {
+      border: 3px double var(--gold);
+      background: linear-gradient(180deg, #fffdf9 0%, #fdf5e6 100%);
+      border-radius: 12px;
+      padding: 22px 18px;
+      text-align: center;
+      margin: 10px 0 14px;
+      position: relative;
+    }
+
+    .birthday-card-preview h3 {
+      color: var(--primary);
+      font-size: 1.25rem;
+      margin-bottom: 6px;
+    }
+
+    .birthday-card-preview .sub {
+      font-size: 0.78rem;
+      color: #8a6412;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+    }
+
+    .birthday-card-preview p {
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: #333;
+      margin-bottom: 12px;
+    }
+
+    .birthday-card-preview .footer-sig {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      border-top: 1px dashed var(--gold);
+      padding-top: 8px;
+    }
+
+    .prayer-item, .group-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: #fcfbfa;
+    }
+
+    .prayer-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .pix-box {
+      background: #f9f7f4;
+      border: 1px dashed var(--gold);
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+      margin: 10px 0;
+    }
+
+    .pix-key {
+      font-family: monospace;
+      font-size: 0.98rem;
+      font-weight: 700;
+      background: #fff;
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      margin: 8px 0;
+      word-break: break-all;
+    }
+
+    .actions-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #222;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    @media print {
+      nav.tabs, .no-print, button, header {
+        display: none !important;
+      }
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      .card {
+        box-shadow: none;
+        border: 1px solid #ccc;
+      }
+      .modal-backdrop.open {
+        position: static;
+        background: #fff;
+        padding: 0;
+      }
+      .modal-content {
+        box-shadow: none;
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="badge">Paróquia São Bernardo • Diocese de Cajazeiras</div>
+    <h1>Capela Santa Luzia</h1>
+    <p>Comunidade Jenipapo dos Lúcios • São Bento - PB</p>
+  </header>
+
+  <nav class="tabs">
+    <button class="active" onclick="openTab('agenda', this)">Agenda</button>
+    <button onclick="openTab('dizimistas', this)">Dizimistas & Carnê</button>
+    <button onclick="openTab('caixa', this)">Fluxo de Caixa</button>
+    <button onclick="openTab('pastorais', this)">Grupos & Pastorais</button>
+    <button onclick="openTab('avisos', this)">Avisos</button>
+    <button onclick="openTab('oracao', this)">Orações</button>
+    <button onclick="openTab('festa', this)">Festa Padroeira</button>
+    <button onclick="openTab('patrimonio', this)">Patrimônio</button>
+  </nav>
+
+  <main>
+    <!-- 1. AGENDA & LITURGIA -->
+    <section id="agenda" class="section active">
+      <div class="card">
+        <h2>Celebrações Fixas da Capela <span class="tag red">Comunidade</span></h2>
+        <div class="highlight-box">
+          <strong>Próxima Celebração:</strong> Quinta-feira às 19h — Terço das Famílias na Capela Santa Luzia.
+        </div>
+        <div class="schedule-item">
+          <div>
+            <h3>Missa da Comunidade</h3>
+            <p style="font-size:0.85rem; color:var(--muted);">Todo 1º sábado do mês • Presidida pela Paróquia São Bernardo</p>
+          </div>
+          <span class="tag red">19:00</span>
+        </div>
+        <div class="schedule-item">
+          <div>
+            <h3>Terço das Famílias</h3>
+            <p style="font-size:0.85rem; color:var(--muted);">Todas as quintas-feiras • Condução pelas famílias do Jenipapo dos Lúcios</p>
+          </div>
+          <span class="tag gold">19:00</span>
+        </div>
+        <div class="schedule-item">
+          <div>
+            <h3>Catequese Comunitária</h3>
+            <p style="font-size:0.85rem; color:var(--muted);">Preparação para Primeira Eucaristia</p>
+          </div>
+          <span class="tag">Sábados • 08:30</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Chave Pix da Capela <span class="tag gold">Ofertas & Dízimo</span></h2>
+        <div class="pix-box">
+          <div style="font-size:0.82rem; color:var(--muted);">Chave Pix Oficial (Clique abaixo para copiar)</div>
+          <div class="pix-key" id="chavePixDisplay">capelasantaluzia.jenipapo@paroquiasaobernardo.org.br</div>
+          <button class="btn small" onclick="copiarPix()">Copiar Chave Pix</button>
+        </div>
+        <div class="no-print" style="margin-top:10px;">
+          <label for="novaChavePix">Alterar Chave Pix (Local)</label>
+          <div style="display:flex; gap:8px;">
+            <input type="text" id="novaChavePix" placeholder="CNPJ, E-mail, Telefone ou Chave Aleatória" style="margin-bottom:0;" />
+            <button class="btn small secondary" onclick="atualizarPix()">Salvar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. DIZIMISTAS, CARNÊ E CARTÃO DE ANIVERSÁRIO -->
+    <section id="dizimistas" class="section">
+      <div class="card no-print">
+        <h2>Cadastrar Dizimista <span class="tag gold">Pastoral do Dízimo</span></h2>
+        <div class="grid-2">
+          <div>
+            <label for="dizNome">Nome Completo</label>
+            <input type="text" id="dizNome" placeholder="Ex: Maria do Socorro Lúcio" />
+          </div>
+          <div>
+            <label for="dizNasc">Data de Nascimento</label>
+            <input type="date" id="dizNasc" />
+          </div>
+        </div>
+        <div class="grid-3">
+          <div>
+            <label for="dizTel">Telefone / WhatsApp</label>
+            <input type="text" id="dizTel" placeholder="(83) 99999-0000" />
+          </div>
+          <div>
+            <label for="dizEndereco">Sítio / Comunidade</label>
+            <input type="text" id="dizEndereco" value="Jenipapo dos Lúcios" />
+          </div>
+          <div>
+            <label for="dizValor">Valor Mensal Sugerido (R$)</label>
+            <input type="number" id="dizValor" step="0.01" placeholder="20.00" />
+          </div>
+        </div>
+        <button class="btn" onclick="cadastrarDizimista()">Cadastrar Dizimista e Gerar Carnê</button>
+      </div>
+
+      <div class="card">
+        <h2>Aniversariantes do Mês <span class="tag red" id="mesAtualLabel">Mês Atual</span></h2>
+        <div id="listaAniversariantes">
+          <p style="font-size:0.86rem; color:var(--muted);">Nenhum aniversariante cadastrado para este mês.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Dizimistas Cadastrados & Carnês (<span id="totalDizimistas">0</span>)</h2>
+        <input type="text" id="buscaDizimista" placeholder="Buscar dizimista pelo nome..." onkeyup="renderDizimistas()" class="no-print" />
+        <div id="listaDizimistas"></div>
+      </div>
+    </section>
+
+    <!-- 3. FLUXO DE CAIXA E PRESTAÇÃO DE CONTAS -->
+    <section id="caixa" class="section">
+      <div class="summary-cards">
+        <div class="stat-box">
+          <div class="label">Total de Entradas</div>
+          <div class="val in" id="resumoEntradas">R$ 0,00</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">Total de Saídas</div>
+          <div class="val out" id="resumoSaidas">R$ 0,00</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">Saldo em Caixa</div>
+          <div class="val bal" id="resumoSaldo">R$ 0,00</div>
+        </div>
+      </div>
+
+      <div class="card no-print">
+        <h2>Novo Lançamento Financeiro <span class="tag">Tesouraria</span></h2>
+        <div class="grid-3">
+          <div>
+            <label for="cxTipo">Tipo de Movimentação</label>
+            <select id="cxTipo">
+              <option value="Entrada">Entrada (+)</option>
+              <option value="Saída">Saída (-)</option>
+            </select>
+          </div>
+          <div>
+            <label for="cxData">Data</label>
+            <input type="date" id="cxData" />
+          </div>
+          <div>
+            <label for="cxValor">Valor (R$)</label>
+            <input type="number" id="cxValor" step="0.01" placeholder="0.00" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label for="cxCategoria">Categoria</label>
+            <select id="cxCategoria">
+              <option value="Dízimo">Dízimo</option>
+              <option value="Coleta de Missa / Terço">Coleta de Missa / Terço</option>
+              <option value="Festa de Santa Luzia / Quermesse">Festa de Santa Luzia / Quermesse</option>
+              <option value="Doação Espontânea">Doação Espontânea</option>
+              <option value="Repasse Paróquia São Bernardo">Repasse Paróquia São Bernardo</option>
+              <option value="Energia / Água">Energia / Água</option>
+              <option value="Material Litúrgico (Velas/Vinho/Hóstia)">Material Litúrgico</option>
+              <option value="Manutenção e Limpeza da Capela">Manutenção e Limpeza</option>
+            </select>
+          </div>
+          <div>
+            <label for="cxDesc">Descrição / Histórico</label>
+            <input type="text" id="cxDesc" placeholder="Ex: Coleta da Missa do 1º Sábado" />
+          </div>
+        </div>
+        <button class="btn" onclick="adicionarMovimentacao()">Registrar no Caixa</button>
+      </div>
+
+      <div class="card">
+        <h2>Prestação de Contas (Extrato Detalhado)</h2>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Tipo</th>
+                <th>Categoria / Descrição</th>
+                <th>Valor</th>
+                <th class="no-print">Ação</th>
+              </tr>
+            </thead>
+            <tbody id="tabelaCaixa"></tbody>
+          </table>
+        </div>
+        <div class="actions-row no-print">
+          <button class="btn small secondary" onclick="window.print()">Imprimir Prestação de Contas</button>
+          <button class="btn small secondary" onclick="exportarCaixaCSV()">Exportar Excel (CSV)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. GRUPOS E PASTORAIS -->
+    <section id="pastorais" class="section">
+      <div class="card no-print">
+        <h2>Cadastrar Grupo, Movimento ou Pastoral <span class="tag red">Comunidade</span></h2>
+        <div class="grid-2">
+          <div>
+            <label for="grpNome">Nome do Grupo / Pastoral</label>
+            <input type="text" id="grpNome" placeholder="Ex: Terço dos Homens, Catequese, Pastoral da Liturgia" />
+          </div>
+          <div>
+            <label for="grpCoord">Coordenador(a)</label>
+            <input type="text" id="grpCoord" placeholder="Nome do responsável" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label for="grpEncontro">Dia e Horário de Encontro</label>
+            <input type="text" id="grpEncontro" placeholder="Ex: Quintas-feiras às 19h" />
+          </div>
+          <div>
+            <label for="grpContato">Telefone / WhatsApp</label>
+            <input type="text" id="grpContato" placeholder="(83) 99999-0000" />
+          </div>
+        </div>
+        <label for="grpMembros">Integrantes / Observações</label>
+        <textarea id="grpMembros" rows="2" placeholder="Liste os membros participantes ou a missão do grupo na capela..."></textarea>
+        <button class="btn" onclick="cadastrarGrupo()">Salvar Grupo / Pastoral</button>
+      </div>
+
+      <div class="card">
+        <h2>Pastorais e Movimentos Ativos (<span id="totalGrupos">0</span>)</h2>
+        <div id="listaGrupos"></div>
+      </div>
+    </section>
+
+    <!-- 5. AVISOS PAROQUIAIS -->
+    <section id="avisos" class="section">
+      <div class="card">
+        <h2>Mural da Paróquia São Bernardo <span class="tag gold">Matriz</span></h2>
+        <div class="schedule-item">
+          <div>
+            <h3>Secretaria Paroquial São Bernardo</h3>
+            <p style="font-size:0.85rem; color:var(--muted);">Atendimento para batizados, casamentos, certidões e intenções na Matriz (São Bento-PB). Terça a Sábado, 08h às 11h30 e 14h às 17h.</p>
+          </div>
+        </div>
+        <div class="schedule-item">
+          <div>
+            <h3>Preparação para o Batismo</h3>
+            <p style="font-size:0.85rem; color:var(--muted);">Pais e padrinhos da comunidade Jenipapo dos Lúcios devem procurar a coordenação da capela ou a secretaria da Paróquia São Bernardo com antecedência.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card no-print">
+        <h2>Adicionar Aviso Comunitário</h2>
+        <label for="avisoTitulo">Título do Aviso</label>
+        <input type="text" id="avisoTitulo" placeholder="Ex: Mutirão de limpeza da Capela" />
+        <label for="avisoTexto">Descrição</label>
+        <textarea id="avisoTexto" rows="2" placeholder="Detalhes de data, horário e local..."></textarea>
+        <button class="btn" onclick="adicionarAviso()">Publicar no Mural</button>
+        <div id="listaAvisosExtras" style="margin-top:12px;"></div>
+      </div>
+    </section>
+
+    <!-- 6. ORAÇÕES & INTENÇÕES -->
+    <section id="oracao" class="section">
+      <div class="card no-print">
+        <h2>Enviar Pedido de Oração ou Intenção</h2>
+        <div class="grid-2">
+          <div>
+            <label for="oracaoNome">Seu Nome (opcional)</label>
+            <input type="text" id="oracaoNome" placeholder="Anônimo" />
+          </div>
+          <div>
+            <label for="oracaoTipo">Tipo</label>
+            <select id="oracaoTipo">
+              <option value="Saúde e Cura">Saúde e Cura</option>
+              <option value="Ação de Graças">Ação de Graças</option>
+              <option value="Pela Família">Pela Família</option>
+              <option value="Falecidos">Falecidos (Saudade)</option>
+            </select>
+          </div>
+        </div>
+        <label for="oracaoTexto">Intenção / Pedido</label>
+        <textarea id="oracaoTexto" rows="2" placeholder="Escreva sua intenção para o Terço ou Missa..."></textarea>
+        <button class="btn" onclick="adicionarOracao()">Enviar Pedido</button>
+      </div>
+
+      <div class="card">
+        <h2>Mural de Orações da Comunidade</h2>
+        <div id="muralOracoes"></div>
+      </div>
+    </section>
+
+    <!-- 7. FESTA DE SANTA LUZIA -->
+    <section id="festa" class="section">
+      <div class="card">
+        <h2>Festa de Santa Luzia (Dezembro) <span class="tag red">Padroeira</span></h2>
+        <div class="highlight-box">
+          <strong>"Santa Luzia, dai-nos a luz da fé e da esperança!"</strong><br>
+          Programação tradicional da comunidade Jenipapo dos Lúcios – Paróquia São Bernardo.
+        </div>
+        <div class="schedule-item">
+          <div>
+            <h3>Abertura e Hasteamento da Bandeira</h3>
+            <p style="font-size:0.85rem; color:var(--muted);">Procissão saindo da residência acolhedora até a Capela, seguida de Celebração.</p>
+          </div>
+          <span class="tag gold">1º Dia • 19h</span>
+        </div>
+        <div class="schedule-item">
+          <div>
+            <h3>Noites do Novenário e Quermesse</h3>
+            <p style="font-size:0.85rem; color:var(--muted);">Noitários dedicados às famílias do Jenipapo dos Lúcios, comunidades vizinhas e Paróquia São Bernardo.</p>
+          </div>
+          <span class="tag gold">Noites • 19h</span>
+        </div>
+        <div class="schedule-item">
+          <div>
+            <h3>Dia Festivo – 13 de Dezembro</h3>
+            <p style="font-size:0.85rem; color:var(--muted);">Alvorada, Procissão solene, Missa de Encerramento e leilão comunitário.</p>
+          </div>
+          <span class="tag red">13 Dez</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Oração a Santa Luzia</h2>
+        <p style="font-size:0.9rem; line-height:1.55; color:#333; font-style:italic;">
+          "Ó Santa Luzia, que preferistes deixar que os vossos olhos fossem vazados e arrancados antes que negar a fé e conspurcar vossa alma; e Deus, com um milagre extraordinário, vos devolveu outros dois olhos sãos e perfeitos para recompensar vossa virtude e vossa fé, e vos constituiu protetora contra as doenças dos olhos, eu recorro a vós para que protejais minhas vistas e cureis a doença dos meus olhos. Conservai a luz dos meus olhos para que eu nunca perca a luz da fé. Santa Luzia, rogai por nós. Amém."
+        </p>
+      </div>
+    </section>
+
+    <!-- 8. PATRIMÔNIO / INVENTÁRIO DA CAPELA -->
+    <section id="patrimonio" class="section">
+      <div class="card no-print">
+        <h2>Tombamento de Bens da Capela <span class="tag">Inventário</span></h2>
+        <div class="grid-2">
+          <div>
+            <label for="bemTombamento">Nº Tombamento / Código</label>
+            <input type="text" id="bemTombamento" placeholder="Ex: CSL-001" />
+          </div>
+          <div>
+            <label for="bemCategoria">Categoria</label>
+            <select id="bemCategoria">
+              <option value="Objeto Litúrgico">Objeto Litúrgico</option>
+              <option value="Imagem Sacra">Imagem Sacra</option>
+              <option value="Mobiliário">Mobiliário (Bancos/Altar)</option>
+              <option value="Som e Eletrônicos">Som e Eletrônicos</option>
+              <option value="Utensílio Doméstico">Utensílio Doméstico (Cozinha/Quermesse)</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label for="bemNome">Descrição do Item</label>
+            <input type="text" id="bemNome" placeholder="Ex: Imagem de Santa Luzia 1m" />
+          </div>
+          <div>
+            <label for="bemEstado">Estado de Conservação</label>
+            <select id="bemEstado">
+              <option value="Bom">Bom</option>
+              <option value="Regular">Regular</option>
+              <option value="Necessita Reparo">Necessita Reparo</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn" onclick="adicionarBem()">Cadastrar Bem no Inventário</button>
+      </div>
+
+      <div class="card">
+        <h2>Bens Cadastrados (<span id="totalBens">0</span>)</h2>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Item</th>
+                <th>Categoria</th>
+                <th>Estado</th>
+                <th class="no-print">Ação</th>
+              </tr>
+            </thead>
+            <tbody id="tabelaPatrimonio"></tbody>
+          </table>
+        </div>
+        <div class="actions-row no-print">
+          <button class="btn small secondary" onclick="window.print()">Imprimir Inventário</button>
+          <button class="btn small secondary" onclick="exportarCSV()">Exportar Excel (CSV)</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL CARTÃO DE ANIVERSÁRIO -->
+  <div id="modalAniversario" class="modal-backdrop">
+    <div class="modal-content">
+      <h2 style="color:var(--primary); margin-bottom:8px;">Cartão de Aniversário do Dizimista</h2>
+      <div class="birthday-card-preview" id="cartaoTextoArea">
+        <div class="sub">Capela Santa Luzia • Paróquia São Bernardo</div>
+        <h3 id="cardAnivNome">Parabéns, Dizimista!</h3>
+        <p id="cardAnivMsg">
+          A Comunidade de Jenipapo dos Lúcios agradece a Deus pelo dom da sua vida e pela sua fidelidade como dizimista da Capela Santa Luzia. Que Santa Luzia ilumine sempre seus passos, sua família e seus caminhos!
+        </p>
+        <div class="footer-sig" id="cardAnivData">Feliz Aniversário!</div>
+      </div>
+      <div class="actions-row no-print">
+        <button class="btn small success" onclick="copiarMensagemAniversario()">Copiar Mensagem (WhatsApp)</button>
+        <button class="btn small gold" onclick="window.print()">Imprimir Cartão</button>
+        <button class="btn small secondary" onclick="fecharModal('modalAniversario')">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL CARNÊ INDIVIDUAL -->
+  <div id="modalCarne" class="modal-backdrop">
+    <div class="modal-content">
+      <h2 style="color:var(--primary); margin-bottom:4px;">Carnê do Dízimo - <span id="carneAno">2026</span></h2>
+      <p style="font-size:0.86rem; color:var(--muted); margin-bottom:10px;">
+        Dizimista: <strong id="carneDizimistaNome"></strong> • Valor: <strong id="carneDizimistaValor"></strong>
+      </p>
+      <p style="font-size:0.8rem; color:var(--muted); margin-bottom:8px;" class="no-print">
+        Clique nos meses abaixo para registrar ou desmarcar a devolução do dízimo:
+      </p>
+      <div class="months-grid" id="carneMesesGrid"></div>
+      <div class="actions-row no-print" style="margin-top:16px;">
+        <button class="btn small gold" onclick="window.print()">Imprimir Carnê</button>
+        <button class="btn small secondary" onclick="fecharModal('modalCarne')">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">Ação concluída!</div>
+
+  <script>
+    const MESES = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+    const MESES_COMPLETOS = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
+
+    function openTab(tabId, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('nav.tabs button').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    function fecharModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function formatBRL(val) {
+      return Number(val || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    // --- PIX ---
+    const pixSalvo = localStorage.getItem('csl_pix');
+    if (pixSalvo) document.getElementById('chavePixDisplay').textContent = pixSalvo;
+
+    function copiarPix() {
+      const chave = document.getElementById('chavePixDisplay').textContent;
+      navigator.clipboard.writeText(chave).then(() => showToast('Chave Pix copiada!')).catch(() => showToast('Selecione e copie a chave.'));
+    }
+
+    function atualizarPix() {
+      const nova = document.getElementById('novaChavePix').value.trim();
+      if (!nova) return showToast('Digite uma chave Pix válida.');
+      localStorage.setItem('csl_pix', nova);
+      document.getElementById('chavePixDisplay').textContent = nova;
+      document.getElementById('novaChavePix').value = '';
+      showToast('Chave Pix atualizada!');
+    }
+
+    // --- DIZIMISTAS, CARNÊ E ANIVERSÁRIO ---
+    const dizimistasIniciais = [
+      {
+        id: 1,
+        nome: 'José Antônio Lúcio',
+        nasc: '1975-12-13',
+        tel: '(83) 99911-2233',
+        endereco: 'Jenipapo dos Lúcios',
+        valor: 30,
+        pagos: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+      },
+      {
+        id: 2,
+        nome: 'Maria das Dores Santos',
+        nasc: '1982-12-28',
+        tel: '(83) 99822-4455',
+        endereco: 'Jenipapo dos Lúcios',
+        valor: 20,
+        pagos: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+      }
+    ];
+    let dizimistas = JSON.parse(localStorage.getItem('csl_dizimistas')) || dizimistasIniciais;
+    let dizimistaSelecionadoIdx = null;
+
+    function salvarDizimistas() {
+      localStorage.setItem('csl_dizimistas', JSON.stringify(dizimistas));
+      renderDizimistas();
+    }
+
+    function cadastrarDizimista() {
+      const nome = document.getElementById('dizNome').value.trim();
+      const nasc = document.getElementById('dizNasc').value;
+      const tel = document.getElementById('dizTel').value.trim();
+      const endereco = document.getElementById('dizEndereco').value.trim() || 'Jenipapo dos Lúcios';
+      const valor = parseFloat(document.getElementById('dizValor').value) || 0;
+
+      if (!nome) return showToast('Informe o nome do dizimista.');
+
+      dizimistas.push({
+        id: Date.now(),
+        nome,
+        nasc,
+        tel,
+        endereco,
+        valor,
+        pagos: []
+      });
+
+      document.getElementById('dizNome').value = '';
+      document.getElementById('dizNasc').value = '';
+      document.getElementById('dizTel').value = '';
+      document.getElementById('dizValor').value = '';
+      salvarDizimistas();
+      showToast('Dizimista cadastrado e carnê gerado!');
+    }
+
+    function renderDizimistas() {
+      const filtro = (document.getElementById('buscaDizimista')?.value || '').toLowerCase();
+      const container = document.getElementById('listaDizimistas');
+      const anivContainer = document.getElementById('listaAniversariantes');
+      const mesAtual = new Date().getMonth(); // 0-11
+      document.getElementById('mesAtualLabel').textContent = MESES_COMPLETOS[mesAtual];
+      document.getElementById('totalDizimistas').textContent = dizimistas.length;
+
+      // Aniversariantes do mês
+      const anivs = dizimistas.filter(d => {
+        if (!d.nasc) return false;
+        const parts = d.nasc.split('-');
+        return parseInt(parts[1], 10) - 1 === mesAtual;
+      });
+
+      if (anivs.length === 0) {
+        anivContainer.innerHTML = '<p style="font-size:0.85rem; color:var(--muted);">Nenhum aniversariante cadastrado neste mês.</p>';
+      } else {
+        anivContainer.innerHTML = '';
+        anivs.forEach(d => {
+          const idx = dizimistas.findIndex(item => item.id === d.id);
+          const dia = d.nasc.split('-')[2];
+          const div = document.createElement('div');
+          div.className = 'schedule-item';
+          div.innerHTML = `
+            <div>
+              <strong>🎂 ${d.nome}</strong> — Dia ${dia}/${String(mesAtual + 1).padStart(2, '0')}
+              <br><span style="font-size:0.82rem; color:var(--muted);">${d.tel || 'Sem telefone'}</span>
+            </div>
+            <button class="btn small gold" onclick="abrirCartaoAniversario(${idx})">Gerar Cartão</button>
+          `;
+          anivContainer.appendChild(div);
+        });
+      }
+
+      // Lista geral
+      container.innerHTML = '';
+      dizimistas.forEach((d, idx) => {
+        if (filtro && !d.nome.toLowerCase().includes(filtro)) return;
+        const dataNascFmt = d.nasc ? d.nasc.split('-').reverse().join('/') : 'Não informada';
+        const div = document.createElement('div');
+        div.className = 'prayer-item';
+        div.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:6px;">
+            <div>
+              <strong>${d.nome}</strong> <span class="tag green">${d.pagos.length}/12 meses</span>
+              <div style="font-size:0.82rem; color:var(--muted); margin-top:2px;">
+                Nasc: ${dataNascFmt} • ${d.endereco} • ${d.tel || 'Sem tel.'} • Mensal: ${formatBRL(d.valor)}
+              </div>
+            </div>
+            <div class="actions-row no-print" style="margin-top:0;">
+              <button class="btn small" onclick="abrirCarne(${idx})">Carnê</button>
+              <button class="btn small gold" onclick="abrirCartaoAniversario(${idx})">Cartão Aniv.</button>
+              <button class="btn small secondary" onclick="removerDizimista(${idx})">Excluir</button>
+            </div>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function abrirCarne(idx) {
+      dizimistaSelecionadoIdx = idx;
+      const d = dizimistas[idx];
+      document.getElementById('carneAno').textContent = new Date().getFullYear();
+      document.getElementById('carneDizimistaNome').textContent = d.nome;
+      document.getElementById('carneDizimistaValor').textContent = formatBRL(d.valor);
+      renderMesesCarne();
+      document.getElementById('modalCarne').classList.add('open');
+    }
+
+    function renderMesesCarne() {
+      const d = dizimistas[dizimistaSelecionadoIdx];
+      const grid = document.getElementById('carneMesesGrid');
+      grid.innerHTML = '';
+      MESES.forEach((m, mIdx) => {
+        const pago = d.pagos.includes(mIdx);
+        const div = document.createElement('div');
+        div.className = 'month-pill' + (pago ? ' paid' : '');
+        div.innerHTML = `${m}<br><span style="font-size:0.7rem;">${pago ? 'PAGO ✓' : 'Aberto'}</span>`;
+        div.onclick = () => {
+          if (pago) {
+            d.pagos = d.pagos.filter(x => x !== mIdx);
+          } else {
+            d.pagos.push(mIdx);
+          }
+          salvarDizimistas();
+          renderMesesCarne();
+        };
+        grid.appendChild(div);
+      });
+    }
+
+    function abrirCartaoAniversario(idx) {
+      const d = dizimistas[idx];
+      const dataFmt = d.nasc ? d.nasc.split('-').reverse().slice(0, 2).join('/') : '';
+      document.getElementById('cardAnivNome').textContent = `Parabéns, ${d.nome}!`;
+      document.getElementById('cardAnivData').textContent = dataFmt ? `Feliz Aniversário (${dataFmt})! • Comunidade Jenipapo dos Lúcios` : 'Feliz Aniversário! • Comunidade Jenipapo dos Lúcios';
+      document.getElementById('modalAniversario').classList.add('open');
+    }
+
+    function copiarMensagemAniversario() {
+      const nome = document.getElementById('cardAnivNome').textContent;
+      const msg = document.getElementById('cardAnivMsg').textContent.trim();
+      const full = `*${nome}*
+
+${msg}
+
+_Capela Santa Luzia - Jenipapo dos Lúcios (Paróquia São Bernardo)_`;
+      navigator.clipboard.writeText(full).then(() => showToast('Mensagem copiada para o WhatsApp!'));
+    }
+
+    function removerDizimista(idx) {
+      dizimistas.splice(idx, 1);
+      salvarDizimistas();
+      showToast('Dizimista removido.');
+    }
+
+    // --- FLUXO DE CAIXA ---
+    const caixaInicial = [
+      { id: 1, tipo: 'Entrada', data: '2026-12-05', categoria: 'Coleta de Missa / Terço', desc: 'Coleta Missa da Comunidade (1º Sábado)', valor: 185.50 },
+      { id: 2, tipo: 'Entrada', data: '2026-12-13', categoria: 'Festa de Santa Luzia / Quermesse', desc: 'Arrecadação Quermesse e Leilão Padroeira', valor: 1420.00 },
+      { id: 3, tipo: 'Saída', data: '2026-12-15', categoria: 'Repasse Paróquia São Bernardo', desc: 'Repasse percentual da Festa à Matriz', valor: 426.00 },
+      { id: 4, tipo: 'Saída', data: '2026-12-18', categoria: 'Energia / Água', desc: 'Conta de Energia da Capela', valor: 78.40 }
+    ];
+    let movimentacoes = JSON.parse(localStorage.getItem('csl_caixa')) || caixaInicial;
+
+    document.getElementById('cxData').valueAsDate = new Date();
+
+    function renderCaixa() {
+      const tbody = document.getElementById('tabelaCaixa');
+      tbody.innerHTML = '';
+      let entradas = 0;
+      let saidas = 0;
+
+      // Ordenar por data mais recente
+      const ordenadas = [...movimentacoes].sort((a, b) => (b.data || '').localeCompare(a.data || ''));
+
+      ordenadas.forEach((m) => {
+        const realIdx = movimentacoes.findIndex(item => item.id === m.id);
+        if (m.tipo === 'Entrada') entradas += Number(m.valor);
+        else saidas += Number(m.valor);
+
+        const dataFmt = m.data ? m.data.split('-').reverse().join('/') : '-';
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${dataFmt}</td>
+          <td><span class="tag ${m.tipo === 'Entrada' ? 'green' : 'red'}">${m.tipo}</span></td>
+          <td><strong>${m.categoria}</strong><br><span style="font-size:0.78rem; color:var(--muted);">${m.desc || ''}</span></td>
+          <td style="font-weight:700; color:${m.tipo === 'Entrada' ? 'var(--success)' : 'var(--danger)'};">
+            ${m.tipo === 'Entrada' ? '+' : '-'} ${formatBRL(m.valor)}
+          </td>
+          <td class="no-print"><button class="btn small secondary" onclick="removerMovimentacao(${realIdx})">Excluir</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById('resumoEntradas').textContent = formatBRL(entradas);
+      document.getElementById('resumoSaidas').textContent = formatBRL(saidas);
+      document.getElementById('resumoSaldo').textContent = formatBRL(entradas - saidas);
+    }
+
+    function adicionarMovimentacao() {
+      const tipo = document.getElementById('cxTipo').value;
+      const data = document.getElementById('cxData').value;
+      const valor = parseFloat(document.getElementById('cxValor').value);
+      const categoria = document.getElementById('cxCategoria').value;
+      const desc = document.getElementById('cxDesc').value.trim();
+
+      if (!valor || valor <= 0) return showToast('Informe um valor válido.');
+
+      movimentacoes.push({
+        id: Date.now(),
+        tipo,
+        data,
+        categoria,
+        desc,
+        valor
+      });
+
+      localStorage.setItem('csl_caixa', JSON.stringify(movimentacoes));
+      document.getElementById('cxValor').value = '';
+      document.getElementById('cxDesc').value = '';
+      renderCaixa();
+      showToast('Lançamento registrado no caixa!');
+    }
+
+    function removerMovimentacao(idx) {
+      movimentacoes.splice(idx, 1);
+      localStorage.setItem('csl_caixa', JSON.stringify(movimentacoes));
+      renderCaixa();
+    }
+
+    function exportarCaixaCSV() {
+      let csv = 'Data,Tipo,Categoria,Descricao,Valor\n';
+      movimentacoes.forEach(m => {
+        csv += `"${m.data}","${m.tipo}","${m.categoria}","${m.desc || ''}","${m.valor}"\n`;
+      });
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'fluxo_caixa_capela_santa_luzia.csv';
+      a.click();
+    }
+
+    // --- GRUPOS E PASTORAIS ---
+    const gruposIniciais = [
+      {
+        nome: 'Pastoral da Liturgia e Canto',
+        coord: 'Equipe Comunitária',
+        encontro: 'Ensaios antes do 1º Sábado do mês',
+        contato: '(83) 99900-1122',
+        membros: 'Leitores, salmistas e equipe de canto da Capela Santa Luzia.'
+      },
+      {
+        nome: 'Terço das Famílias',
+        coord: 'Famílias do Jenipapo dos Lúcios',
+        encontro: 'Todas as quintas-feiras às 19h',
+        contato: '',
+        membros: 'Reunião semanal de oração do Santo Terço na capela.'
+      },
+      {
+        nome: 'Pastoral do Dízimo',
+        coord: 'Conselho Econômico da Capela',
+        encontro: '1º Sábado do mês (após a Missa)',
+        contato: '',
+        membros: 'Acolhida aos dizimistas, entrega de carnês e prestação de contas.'
+      }
+    ];
+    let grupos = JSON.parse(localStorage.getItem('csl_grupos')) || gruposIniciais;
+
+    function renderGrupos() {
+      const container = document.getElementById('listaGrupos');
+      document.getElementById('totalGrupos').textContent = grupos.length;
+      container.innerHTML = '';
+
+      grupos.forEach((g, idx) => {
+        const div = document.createElement('div');
+        div.className = 'group-card';
+        div.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+            <div>
+              <h3>${g.nome}</h3>
+              <p style="font-size:0.83rem; color:var(--primary-dark); font-weight:600;">
+                Coordenação: ${g.coord || 'A definir'} ${g.contato ? '• ' + g.contato : ''}
+              </p>
+              <p style="font-size:0.82rem; color:var(--muted); margin-top:3px;">
+                <strong>Encontros:</strong> ${g.encontro || 'Conforme agenda'}
+              </p>
+              <p style="font-size:0.84rem; margin-top:5px;">${g.membros || ''}</p>
+            </div>
+            <button class="btn small secondary no-print" onclick="removerGrupo(${idx})">Remover</button>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function cadastrarGrupo() {
+      const nome = document.getElementById('grpNome').value.trim();
+      const coord = document.getElementById('grpCoord').value.trim();
+      const encontro = document.getElementById('grpEncontro').value.trim();
+      const contato = document.getElementById('grpContato').value.trim();
+      const membros = document.getElementById('grpMembros').value.trim();
+
+      if (!nome) return showToast('Informe o nome do grupo ou pastoral.');
+
+      grupos.push({ nome, coord, encontro, contato, membros });
+      localStorage.setItem('csl_grupos', JSON.stringify(grupos));
+
+      document.getElementById('grpNome').value = '';
+      document.getElementById('grpCoord').value = '';
+      document.getElementById('grpEncontro').value = '';
+      document.getElementById('grpContato').value = '';
+      document.getElementById('grpMembros').value = '';
+      renderGrupos();
+      showToast('Grupo / Pastoral cadastrado!');
+    }
+
+    function removerGrupo(idx) {
+      grupos.splice(idx, 1);
+      localStorage.setItem('csl_grupos', JSON.stringify(grupos));
+      renderGrupos();
+    }
+
+    // --- AVISOS ---
+    let avisosExtras = JSON.parse(localStorage.getItem('csl_avisos') || '[]');
+    function renderAvisos() {
+      const container = document.getElementById('listaAvisosExtras');
+      container.innerHTML = '';
+      avisosExtras.forEach((a, idx) => {
+        const div = document.createElement('div');
+        div.className = 'schedule-item';
+        div.innerHTML = `
+          <div>
+            <h3>${a.titulo}</h3>
+            <p style="font-size:0.85rem; color:var(--muted);">${a.texto}</p>
+          </div>
+          <button class="btn small secondary" onclick="removerAviso(${idx})">Excluir</button>
+        `;
+        container.appendChild(div);
+      });
+    }
+    function adicionarAviso() {
+      const titulo = document.getElementById('avisoTitulo').value.trim();
+      const texto = document.getElementById('avisoTexto').value.trim();
+      if (!titulo || !texto) return showToast('Preencha o título e a descrição.');
+      avisosExtras.unshift({ titulo, texto });
+      localStorage.setItem('csl_avisos', JSON.stringify(avisosExtras));
+      document.getElementById('avisoTitulo').value = '';
+      document.getElementById('avisoTexto').value = '';
+      renderAvisos();
+      showToast('Aviso publicado!');
+    }
+    function removerAviso(idx) {
+      avisosExtras.splice(idx, 1);
+      localStorage.setItem('csl_avisos', JSON.stringify(avisosExtras));
+      renderAvisos();
+    }
+
+    // --- ORAÇÕES ---
+    const oracoesIniciais = [
+      { nome: 'Família Lúcio', tipo: 'Ação de Graças', texto: 'Pelas chuvas e pela colheita na nossa comunidade.', apoios: 12 },
+      { nome: 'Maria José', tipo: 'Saúde e Cura', texto: 'Pela saúde dos idosos e enfermos do Jenipapo dos Lúcios.', apoios: 19 }
+    ];
+    let oracoes = JSON.parse(localStorage.getItem('csl_oracoes')) || oracoesIniciais;
+
+    function renderOracoes() {
+      const container = document.getElementById('muralOracoes');
+      container.innerHTML = '';
+      oracoes.forEach((o, idx) => {
+        const div = document.createElement('div');
+        div.className = 'prayer-item';
+        div.innerHTML = `
+          <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+            <strong>${o.nome || 'Anônimo'}</strong>
+            <span class="tag red">${o.tipo}</span>
+          </div>
+          <p style="font-size:0.88rem;">${o.texto}</p>
+          <div class="prayer-footer">
+            <span>🙏 ${o.apoios} pessoas rezando</span>
+            <button class="btn small secondary" onclick="rezarPor(${idx})">Estou rezando</button>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function adicionarOracao() {
+      const nome = document.getElementById('oracaoNome').value.trim() || 'Anônimo';
+      const tipo = document.getElementById('oracaoTipo').value;
+      const texto = document.getElementById('oracaoTexto').value.trim();
+      if (!texto) return showToast('Escreva sua intenção.');
+      oracoes.unshift({ nome, tipo, texto, apoios: 1 });
+      localStorage.setItem('csl_oracoes', JSON.stringify(oracoes));
+      document.getElementById('oracaoTexto').value = '';
+      renderOracoes();
+      showToast('Intenção adicionada ao mural!');
+    }
+
+    function rezarPor(idx) {
+      oracoes[idx].apoios += 1;
+      localStorage.setItem('csl_oracoes', JSON.stringify(oracoes));
+      renderOracoes();
+      showToast('Unidos em oração!');
+    }
+
+    // --- PATRIMÔNIO ---
+    const bensIniciais = [
+      { codigo: 'CSL-001', nome: 'Imagem de Santa Luzia', categoria: 'Imagem Sacra', estado: 'Bom' },
+      { codigo: 'CSL-002', nome: 'Bancos de Madeira (16 unidades)', categoria: 'Mobiliário', estado: 'Bom' },
+      { codigo: 'CSL-003', nome: 'Caixa de Som Amplificada e Microfone', categoria: 'Som e Eletrônicos', estado: 'Bom' },
+      { codigo: 'CSL-004', nome: 'Caldeirão Grande de Alumínio (Quermesse)', categoria: 'Utensílio Doméstico', estado: 'Bom' }
+    ];
+    let bens = JSON.parse(localStorage.getItem('csl_bens')) || bensIniciais;
+
+    function renderPatrimonio() {
+      const tbody = document.getElementById('tabelaPatrimonio');
+      document.getElementById('totalBens').textContent = bens.length;
+      tbody.innerHTML = '';
+      bens.forEach((b, idx) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>${b.codigo}</strong></td>
+          <td>${b.nome}</td>
+          <td>${b.categoria}</td>
+          <td>${b.estado}</td>
+          <td class="no-print"><button class="btn small secondary" onclick="removerBem(${idx})">Remover</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function adicionarBem() {
+      const codigo = document.getElementById('bemTombamento').value.trim() || `CSL-00${bens.length + 1}`;
+      const categoria = document.getElementById('bemCategoria').value;
+      const nome = document.getElementById('bemNome').value.trim();
+      const estado = document.getElementById('bemEstado').value;
+      if (!nome) return showToast('Informe a descrição do item.');
+      bens.push({ codigo, nome, categoria, estado });
+      localStorage.setItem('csl_bens', JSON.stringify(bens));
+      document.getElementById('bemTombamento').value = '';
+      document.getElementById('bemNome').value = '';
+      renderPatrimonio();
+      showToast('Bem cadastrado no inventário!');
+    }
+
+    function removerBem(idx) {
+      bens.splice(idx, 1);
+      localStorage.setItem('csl_bens', JSON.stringify(bens));
+      renderPatrimonio();
+    }
+
+    function exportarCSV() {
+      let csv = 'Codigo,Item,Categoria,Estado\n';
+      bens.forEach(b => {
+        csv += `"${b.codigo}","${b.nome}","${b.categoria}","${b.estado}"\n`;
+      });
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'inventario_capela_santa_luzia.csv';
+      a.click();
+    }
+
+    // Inicializar todas as abas
+    renderDizimistas();
+    renderCaixa();
+    renderGrupos();
+    renderAvisos();
+    renderOracoes();
+    renderPatrimonio();
+  </script>
+</body>
+</html>
